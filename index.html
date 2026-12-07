@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Austin Remodel Cost, Permit &amp; Resale ROI Estimator | ATX Renovations Concept</title>
+  <meta name="description" content="Interactive Austin home remodeling cost, City of Austin DSD permit timeline, financing, and Cost vs. Value resale ROI estimator built as a concept prototype for ATX Renovations.">
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --surface: #ffffff;
+      --surface-soft: #f3ede2;
+      --surface-tint: #eef3ef;
+      --forest: #0f1d14;
+      --forest-mid: #1a2f22;
+      --forest-soft: #264231;
+      --brass: #c8a35d;
+      --brass-dark: #7a5a1e;
+      --brass-bg: #f7efdc;
+      --ink: #171a18;
+      --ink-muted: #505752;
+      --border: #ddd5c7;
+      --border-strong: #bfb4a0;
+      --green-bg: #eaf5ee;
+      --green-ink: #145630;
+      --green-border: #b6dbc3;
+      --amber-bg: #fcf3df;
+      --amber-ink: #7a4f0a;
+      --amber-border: #ead29c;
+      --red-bg: #fceeee;
+      --red-ink: #8a2323;
+      --red-border: #eabcbc;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(15, 29, 20, 0.05), 0 8px 24px rgba(15, 29, 20, 0.06);
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .proto-bar {
+      background: var(--forest);
+      color: #e6dfd1;
+      font-size: 12.5px;
+      padding: 8px 20px;
+      border-bottom: 1px solid rgba(200, 163, 93, 0.28);
+    }
+
+    .proto-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .proto-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .proto-tag {
+      background: rgba(200, 163, 93, 0.18);
+      border: 1px solid rgba(200, 163, 93, 0.45);
+      color: #efd997;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .proto-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .proto-links a {
+      color: #efd997;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .proto-links a:hover {
+      color: #ffffff;
+    }
+
+    header.site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid var(--brass);
+      color: #efd997;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cred-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--forest-mid);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      background: transparent;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .call-btn:hover {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .hero {
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.16;
+      color: var(--forest);
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 720px;
+    }
+
+    .presets-wrap {
+      margin-bottom: 20px;
+    }
+
+    .presets-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin-bottom: 8px;
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--forest);
+      background: var(--surface-soft);
+    }
+
+    .preset-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #f7ead6;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(350px, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .controls-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0;
+    }
+
+    .section-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brass-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .opt-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .opt-card:hover {
+      border-color: var(--border-strong);
+      background: #fdfbf7;
+    }
+
+    .opt-card.active {
+      border-color: var(--forest);
+      background: var(--surface-tint);
+      box-shadow: inset 0 0 0 1px var(--forest);
+    }
+
+    .opt-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .opt-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-block {
+      margin-bottom: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-grid-gap {
+      margin-top: 9px;
+    }
+
+    .permit-banner {
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      border: 1px solid transparent;
+      margin-top: 10px;
+    }
+
+    .permit-banner.exempt {
+      background: var(--green-bg);
+      color: var(--green-ink);
+      border-color: var(--green-border);
+    }
+
+    .permit-banner.required {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border-color: var(--amber-border);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fcfaf6;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .check-row:hover {
+      border-color: var(--border-strong);
+      background: #f7f2e8;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .check-left input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .check-desc {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .check-cost {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest-mid);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 16px;
+      overflow: hidden;
+      border-top: 4px solid var(--forest);
+    }
+
+    .summary-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin-bottom: 3px;
+    }
+
+    .price-range {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.4vw, 2.05rem);
+      color: var(--forest);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .timeline-line {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .alloc-bar {
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-soft);
+      margin-top: 9px;
+    }
+
+    .alloc-seg-mat { background: var(--forest); transition: width 0.2s ease; }
+    .alloc-seg-lab { background: var(--brass); transition: width 0.2s ease; }
+    .alloc-seg-pre { background: #3f6b52; transition: width 0.2s ease; }
+
+    .alloc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .breakdown-box {
+      background: #faf7f1;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .break-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .break-row span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .break-row span:last-child {
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .break-row.highlight {
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .break-row.highlight span:first-child {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    .break-row.highlight span:last-child {
+      color: var(--green-ink);
+    }
+
+    .phases-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: var(--surface);
+    }
+
+    .phases-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin-bottom: 8px;
+    }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .phase-step {
+      background: #faf7f1;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 7px;
+    }
+
+    .phase-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--brass-dark);
+      display: block;
+    }
+
+    .phase-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--forest);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .phase-wks {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .finance-panel {
+      background: var(--surface-tint);
+      border: 1px solid #cddbd1;
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .finance-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .finance-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .finance-arv {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      background: rgba(15, 29, 20, 0.07);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--forest-mid);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: #f7ead6;
+    }
+
+    .guardrail-pill {
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      border: 1px solid transparent;
+    }
+
+    .guardrail-pill.healthy {
+      background: var(--green-bg);
+      color: var(--green-ink);
+      border-color: var(--green-border);
+    }
+
+    .guardrail-pill.stretch {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border-color: var(--amber-border);
+    }
+
+    .guardrail-pill.watch {
+      background: var(--red-bg);
+      color: var(--red-ink);
+      border-color: var(--red-border);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid #d5e0d8;
+      border-radius: 7px;
+      padding: 8px;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .kpi-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .roi-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--forest);
+      color: #f7ead6;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--forest);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-soft);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--forest);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--forest);
+    }
+
+    .copy-status {
+      font-size: 12px;
+      color: var(--green-ink);
+      font-weight: 600;
+      min-height: 16px;
+      text-align: center;
+    }
+
+    .disclaimer {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .partners-strip {
+      margin-top: 20px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partners-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+    }
+
+    .partners-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .partner-chip.featured {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #efd997;
+    }
+
+    @media (max-width: 940px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 18px 14px 36px;
+      }
+      .controls-card, .summary-body {
+        padding: 15px;
+      }
+      .option-grid-2, .option-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .phases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+      .cred-pill {
+        display: none;
+      }
+    }
+
+    @media print {
+      .proto-bar, .presets-wrap, .cta-stack, .call-btn { display: none !important; }
+      body { background: #ffffff; }
+      .layout-grid { grid-template-columns: 1fr; }
+      .card { box-shadow: none; border: 1px solid #cccccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <div class="proto-inner">
+      <div class="proto-left">
+        <span class="proto-tag">Concept Prototype</span>
+        <span>Built for ATX Renovations (Liberty Hill &amp; Austin, TX)</span>
+      </div>
+      <div class="proto-links">
+        <a href="https://rizqiauliawidianto.github.io" target="_blank" rel="noopener">Built by Rizqi Aulia Widianto</a>
+        <a href="https://github.com/rizqiauliawidianto/austin-remodel-estimator" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ATX</div>
+        <div>
+          <div class="brand-title">ATX Renovations</div>
+          <div class="brand-sub">Austin Remodel Cost, Permit &amp; Resale ROI Estimator</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="cred-pill">WBE &amp; SBE Certified · BBB Accredited</span>
+        <a class="call-btn" href="tel:7373215505">Call (737) 321-5505</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Estimate your Austin remodel budget, permit timeline, and resale ROI.</h1>
+      <p>Start from recent ATX Renovations project scopes or customize room size, Austin area, home age, material tier, and financing before scheduling your walkthrough with Gazi Kose.</p>
+    </section>
+
+    <section class="presets-wrap" aria-label="Recent ATX Renovations Project Presets">
+      <div class="presets-label">Quick-Load ATX Renovations Project Scopes</div>
+      <div class="presets-row" id="presetButtons">
+        <button type="button" class="preset-btn active" data-preset="westlake-kitchen">Westlake Kitchen (320 sf)</button>
+        <button type="button" class="preset-btn" data-preset="beecave-kitchen">Bee Cave Island (260 sf)</button>
+        <button type="button" class="preset-btn" data-preset="lakeway-bath">Lakeway Spa Bath (130 sf)</button>
+        <button type="button" class="preset-btn" data-preset="cabinet-reface">Cabinet Refacing (200 sf)</button>
+        <button type="button" class="preset-btn" data-preset="whole-home">Austin Full-Home (2,000 sf)</button>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <section class="card controls-card" aria-label="Remodel configuration controls">
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">1. Remodel Scope</h2>
+            <span class="section-meta" id="rateLabel">$342-$469 / sq ft</span>
+          </div>
+          <div class="option-grid-2" id="scopeGrid">
+            <button type="button" class="opt-card active" data-scope="kitchen">
+              <span class="opt-title">Kitchen Remodeling</span>
+              <span class="opt-sub">Cabinetry, stone island, lighting &amp; flow</span>
+            </button>
+            <button type="button" class="opt-card" data-scope="bath">
+              <span class="opt-title">Primary / Spa Bathroom</span>
+              <span class="opt-sub">Walk-in glass shower, tile &amp; vanities</span>
+            </button>
+            <button type="button" class="opt-card" data-scope="refacing">
+              <span class="opt-title">Cabinet Refacing &amp; Surfaces</span>
+              <span class="opt-sub">Doors, hardware &amp; quartz (high ROI)</span>
+            </button>
+            <button type="button" class="opt-card" data-scope="whole">
+              <span class="opt-title">Whole-Home Renovation</span>
+              <span class="opt-sub">Full interior sequencing &amp; finishes</span>
+            </button>
+            <button type="button" class="opt-card" data-scope="outdoor">
+              <span class="opt-title">Outdoor Living &amp; Patio</span>
+              <span class="opt-sub">Covered patio, enclosure &amp; lighting</span>
+            </button>
+            <button type="button" class="opt-card" data-scope="addition">
+              <span class="opt-title">Room Addition / Structural</span>
+              <span class="opt-sub">Suite expansion, bath add &amp; framing</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">2. Project Size, Area &amp; Home Era</h2>
+            <span class="section-meta" id="sqftLabel">320 sq ft</span>
+          </div>
+          <div class="slider-block">
+            <input type="range" id="sqftSlider" min="120" max="500" step="10" value="320" aria-label="Project area in square feet">
+            <div class="slider-scale">
+              <span id="sqftMin">120 sq ft</span>
+              <span id="sqftMid">310 sq ft</span>
+              <span id="sqftMax">500 sq ft</span>
+            </div>
+          </div>
+
+          <div class="option-grid-2" id="areaGrid">
+            <button type="button" class="opt-card active" data-area="westlake">
+              <span class="opt-title">Westlake / Rollingwood</span>
+              <span class="opt-sub">1.12x finish &amp; access · $1.35M comp</span>
+            </button>
+            <button type="button" class="opt-card" data-area="central">
+              <span class="opt-title">Central Austin / SoCo</span>
+              <span class="opt-sub">1.06x older-home / DSD · $780k comp</span>
+            </button>
+            <button type="button" class="opt-card" data-area="lakeway">
+              <span class="opt-title">Lakeway / Bee Cave</span>
+              <span class="opt-sub">1.04x Hill Country · $820k comp</span>
+            </button>
+            <button type="button" class="opt-card" data-area="north">
+              <span class="opt-title">Liberty Hill / Cedar Park</span>
+              <span class="opt-sub">1.00x ATX base area · $520k comp</span>
+            </button>
+          </div>
+
+          <div class="option-grid-2 sub-grid-gap" id="ageGrid">
+            <button type="button" class="opt-card active" data-age="modern">
+              <span class="opt-title">Post-1990 Standard Home</span>
+              <span class="opt-sub">Modern wiring, slab &amp; framing baseline</span>
+            </button>
+            <button type="button" class="opt-card" data-age="historic">
+              <span class="opt-title">Pre-1985 / Historic Austin Home</span>
+              <span class="opt-sub">+$4.5k-$10k code, subfloor &amp; review prep</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">3. Material &amp; Craft Tier</h2>
+            <span class="section-meta" id="tierLabel">Architectural Luxury (1.42x)</span>
+          </div>
+          <div class="option-grid-3" id="tierGrid">
+            <button type="button" class="opt-card" data-tier="refresh">
+              <span class="opt-title">Essential Refresh</span>
+              <span class="opt-sub">1.00x · Quartz &amp; clean tile</span>
+            </button>
+            <button type="button" class="opt-card" data-tier="mid">
+              <span class="opt-title">Designer Mid-Range</span>
+              <span class="opt-sub">1.20x · Cambria &amp; Ferguson</span>
+            </button>
+            <button type="button" class="opt-card active" data-tier="luxury">
+              <span class="opt-title">Architectural Luxury</span>
+              <span class="opt-sub">1.42x · CRS stone &amp; FBS pro</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">4. Structural, MEP &amp; Permit Modifiers</h2>
+            <span class="section-meta" id="modCountLabel">2 selected</span>
+          </div>
+          <div class="checklist">
+            <label class="check-row">
+              <span class="check-left">
+                <input type="checkbox" id="modPlumbing">
+                <span>
+                  <span class="check-name">Relocate Plumbing or Wet-Wall Layout</span>
+                  <span class="check-desc">Moving sink, island drain, shower pan, or gas line (triggers Austin DSD permit)</span>
+                </span>
+              </span>
+              <span class="check-cost">+$5k-$9.5k</span>
+            </label>
+            <label class="check-row">
+              <span class="check-left">
+                <input type="checkbox" id="modWall">
+                <span>
+                  <span class="check-name">Remove Load-Bearing Wall / Structural Beam</span>
+                  <span class="check-desc">Engineered LVL/steel beam for open-concept circulation</span>
+                </span>
+              </span>
+              <span class="check-cost">+$8.5k-$18k</span>
+            </label>
+            <label class="check-row">
+              <span class="check-left">
+                <input type="checkbox" id="modLighting" checked>
+                <span>
+                  <span class="check-name">Architectural Lighting &amp; Electrical Upgrade</span>
+                  <span class="check-desc">Layered recessed, under-cabinet, pendant circuits &amp; dimmers</span>
+                </span>
+              </span>
+              <span class="check-cost">+$3.8k-$7.2k</span>
+            </label>
+            <label class="check-row">
+              <span class="check-left">
+                <input type="checkbox" id="modMillwork" checked>
+                <span>
+                  <span class="check-name">Custom Built-Ins, Pantry &amp; Millwork</span>
+                  <span class="check-desc">Tailored storage systems, waterfall panels &amp; interior trim</span>
+                </span>
+              </span>
+              <span class="check-cost">+$6k-$13k</span>
+            </label>
+          </div>
+
+          <div class="permit-banner required" id="permitBanner">
+            <strong>City of Austin DSD Permit Expected:</strong> Plumbing, electrical, structural, or wet-area work triggers licensed TX trade permits and ~4-8 weeks of City of Austin DSD review.
+          </div>
+        </div>
+      </section>
+
+      <aside class="card summary-card" aria-label="Estimated investment and ROI summary">
+        <div class="summary-body">
+          <div>
+            <div class="kicker">Estimated Investment Range (Austin, TX)</div>
+            <p class="price-range" id="totalRange">$136,500 - $197,100</p>
+            <div class="timeline-line" id="timelineLine">Est. planning + build: 11-17 weeks (incl. DSD permit)</div>
+            <div class="alloc-bar" aria-hidden="true">
+              <div class="alloc-seg-mat" id="segMat" style="width: 46%;"></div>
+              <div class="alloc-seg-lab" id="segLab" style="width: 42%;"></div>
+              <div class="alloc-seg-pre" id="segPre" style="width: 12%;"></div>
+            </div>
+            <div class="alloc-legend">
+              <span class="legend-item"><span class="dot" style="background:var(--forest)"></span>Materials &amp; Finishes</span>
+              <span class="legend-item"><span class="dot" style="background:var(--brass)"></span>Trades &amp; Build</span>
+              <span class="legend-item"><span class="dot" style="background:#3f6b52"></span>Design &amp; Permits</span>
+            </div>
+          </div>
+
+          <div class="breakdown-box">
+            <div class="break-row">
+              <span>Cabinetry, stone &amp; materials</span>
+              <span id="matRowVal">$62,800 - $90,600</span>
+            </div>
+            <div class="break-row">
+              <span>Sequenced trades &amp; build labor</span>
+              <span id="labRowVal">$57,300 - $82,800</span>
+            </div>
+            <div class="break-row">
+              <span>Design, permits &amp; site protection</span>
+              <span id="preRowVal">$16,400 - $23,600</span>
+            </div>
+            <div class="break-row highlight">
+              <span id="roiRowLabel">Est. Austin resale value lift (60%)</span>
+              <span id="roiRowVal">+$81,900 - $118,200</span>
+            </div>
+          </div>
+
+          <div class="phases-box" aria-label="ATX Renovations 5-step process schedule">
+            <div class="phases-title">ATX 5-Step Process Schedule</div>
+            <div class="phases-grid">
+              <div class="phase-step">
+                <span class="phase-num">01-02</span>
+                <span class="phase-name">Design</span>
+                <span class="phase-wks" id="phDesign">2-3 wks</span>
+              </div>
+              <div class="phase-step">
+                <span class="phase-num">03</span>
+                <span class="phase-name">Pre-Con / DSD</span>
+                <span class="phase-wks" id="phPrecon">4-6 wks</span>
+              </div>
+              <div class="phase-step">
+                <span class="phase-num">04</span>
+                <span class="phase-name">Build</span>
+                <span class="phase-wks" id="phBuild">7-11 wks</span>
+              </div>
+              <div class="phase-step">
+                <span class="phase-num">05</span>
+                <span class="phase-name">Reveal</span>
+                <span class="phase-wks">1 wk</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="finance-panel">
+            <div class="finance-head">
+              <span class="finance-title">Financing &amp; After-Renovation Value</span>
+              <span class="finance-arv" id="arvLabel">Est. ARV: $1.45M</span>
+            </div>
+
+            <div class="tab-row" id="financeTabs" role="tablist" aria-label="Financing options">
+              <button type="button" class="tab-btn" data-fin="cash" role="tab" aria-selected="false">100% Cash</button>
+              <button type="button" class="tab-btn active" data-fin="heloc" role="tab" aria-selected="true">HELOC (8.0% IO)</button>
+              <button type="button" class="tab-btn" data-fin="loan" role="tab" aria-selected="false">15-Yr (7.5%)</button>
+            </div>
+
+            <div>
+              <div class="section-head" style="margin-bottom:4px;">
+                <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">Current Home Value</span>
+                <span style="font-size:12.5px;font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums;" id="homeValLabel">$1,350,000</span>
+              </div>
+              <input type="range" id="homeValSlider" min="350000" max="2500000" step="25000" value="1350000" aria-label="Current home value in dollars">
+            </div>
+
+            <div class="guardrail-pill healthy" id="guardrailPill">
+              <strong>Healthy Comp Ratio (12.4% of home value):</strong> Well within neighborhood resale benchmarks for Westlake / Rollingwood.
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-label" id="payLabel">HELOC (8% IO)</span>
+                <span class="kpi-val" id="payVal">$1,112/mo</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Cost Recouped</span>
+                <span class="kpi-val" id="recoupVal">60%</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">90% ARV Limit</span>
+                <span class="kpi-val" id="arvCapVal">$1.31M</span>
+              </div>
+            </div>
+
+            <div class="roi-note" id="financeNote">
+              Second-lien HELOC or ARV-backed renovation loan (RenoFi style) preserves your low first-mortgage rate while drawing only as ATX build milestones complete.
+            </div>
+          </div>
+
+          <div class="cta-stack">
+            <a class="btn-primary" id="emailCta" href="mailto:info@atxrenovations.com">Email This Estimate to Gazi Kose</a>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="copyBtn">Copy Project Brief</button>
+              <button type="button" class="btn-secondary" id="printBtn">Print / Save PDF</button>
+            </div>
+            <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+          </div>
+
+          <div class="disclaimer">
+            Illustrative Austin planning ranges only (not a binding contractor bid or loan offer). Resale recoupment reflects West South Central Cost vs. Value benchmarks; final scope is verified on-site by ATX Renovations.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card partners-strip" aria-label="ATX Renovations Supply Partners">
+      <span class="partners-label">Matched ATX Supply Partners</span>
+      <div class="partners-list" id="partnersList">
+        <span class="partner-chip featured" data-partner="crs">CRS Marble &amp; Granite</span>
+        <span class="partner-chip featured" data-partner="cambria">Cambria</span>
+        <span class="partner-chip featured" data-partner="cabinetto">Cabinetto</span>
+        <span class="partner-chip" data-partner="ferguson">Ferguson</span>
+        <span class="partner-chip featured" data-partner="fbs">FBS Appliance</span>
+        <span class="partner-chip" data-partner="facets">Facets</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SCOPES = {
+        kitchen: {
+          name: "Kitchen Remodeling",
+          minSqft: 120, maxSqft: 500, step: 10, defaultSqft: 260,
+          lowRate: 215, highRate: 295, baseLow: 14000, baseHigh: 21000,
+          matShare: 0.46, labShare: 0.42, preShare: 0.12,
+          roiByTier: { refresh: 0.79, mid: 0.69, luxury: 0.60 },
+          buildWeeks: [7, 11],
+          needsPermitBase: false,
+          maxHealthyRatio: 16,
+          partners: ["crs", "cambria", "cabinetto", "fbs"]
+        },
+        bath: {
+          name: "Primary / Spa Bathroom",
+          minSqft: 45, maxSqft: 260, step: 5, defaultSqft: 120,
+          lowRate: 250, highRate: 350, baseLow: 11000, baseHigh: 16500,
+          matShare: 0.44, labShare: 0.45, preShare: 0.11,
+          roiByTier: { refresh: 0.74, mid: 0.68, luxury: 0.58 },
+          buildWeeks: [5, 8],
+          needsPermitBase: true,
+          maxHealthyRatio: 12,
+          partners: ["crs", "cambria", "ferguson", "facets"]
+        },
+        refacing: {
+          name: "Cabinet Refacing & Surfaces",
+          minSqft: 120, maxSqft: 420, step: 10, defaultSqft: 200,
+          lowRate: 85, highRate: 125, baseLow: 8500, baseHigh: 12500,
+          matShare: 0.52, labShare: 0.40, preShare: 0.08,
+          roiByTier: { refresh: 0.85, mid: 0.80, luxury: 0.72 },
+          buildWeeks: [2, 4],
+          needsPermitBase: false,
+          maxHealthyRatio: 12,
+          partners: ["cabinetto", "cambria", "crs"]
+        },
+        whole: {
+          name: "Whole-Home Renovation",
+          minSqft: 900, maxSqft: 3800, step: 50, defaultSqft: 2000,
+          lowRate: 105, highRate: 165, baseLow: 22000, baseHigh: 35000,
+          matShare: 0.43, labShare: 0.44, preShare: 0.13,
+          roiByTier: { refresh: 0.70, mid: 0.64, luxury: 0.56 },
+          buildWeeks: [16, 26],
+          needsPermitBase: true,
+          maxHealthyRatio: 38,
+          partners: ["crs", "cambria", "cabinetto", "ferguson", "fbs", "facets"]
+        },
+        outdoor: {
+          name: "Outdoor Living & Patio",
+          minSqft: 150, maxSqft: 800, step: 25, defaultSqft: 350,
+          lowRate: 105, highRate: 160, baseLow: 9500, baseHigh: 15000,
+          matShare: 0.45, labShare: 0.43, preShare: 0.12,
+          roiByTier: { refresh: 0.80, mid: 0.74, luxury: 0.65 },
+          buildWeeks: [4, 7],
+          needsPermitBase: true,
+          maxHealthyRatio: 14,
+          partners: ["crs", "ferguson", "fbs"]
+        },
+        addition: {
+          name: "Room Addition / Structural",
+          minSqft: 180, maxSqft: 900, step: 20, defaultSqft: 400,
+          lowRate: 235, highRate: 335, baseLow: 24000, baseHigh: 38000,
+          matShare: 0.40, labShare: 0.45, preShare: 0.15,
+          roiByTier: { refresh: 0.72, mid: 0.66, luxury: 0.58 },
+          buildWeeks: [12, 18],
+          needsPermitBase: true,
+          maxHealthyRatio: 30,
+          partners: ["crs", "cabinetto", "ferguson", "facets"]
+        }
+      };
+
+      const AREAS = {
+        westlake: { name: "Westlake / Rollingwood", mult: 1.12, defaultHome: 1350000 },
+        central:  { name: "Central Austin / SoCo",  mult: 1.06, defaultHome: 780000 },
+        lakeway:  { name: "Lakeway / Bee Cave",     mult: 1.04, defaultHome: 820000 },
+        north:    { name: "Liberty Hill / Cedar Park", mult: 1.00, defaultHome: 520000 }
+      };
+
+      const TIERS = {
+        refresh: { name: "Essential Refresh", mult: 1.00 },
+        mid:     { name: "Designer Mid-Range", mult: 1.20 },
+        luxury:  { name: "Architectural Luxury", mult: 1.42 }
+      };
+
+      const PRESETS = {
+        "westlake-kitchen": {
+          scope: "kitchen", sqft: 320, area: "westlake", age: "modern", tier: "luxury",
+          plumbing: false, wall: false, lighting: true, millwork: true, homeVal: 1350000
+        },
+        "beecave-kitchen": {
+          scope: "kitchen", sqft: 260, area: "lakeway", age: "modern", tier: "mid",
+          plumbing: true, wall: true, lighting: true, millwork: false, homeVal: 820000
+        },
+        "lakeway-bath": {
+          scope: "bath", sqft: 130, area: "lakeway", age: "modern", tier: "luxury",
+          plumbing: true, wall: false, lighting: true, millwork: true, homeVal: 850000
+        },
+        "cabinet-reface": {
+          scope: "refacing", sqft: 200, area: "north", age: "modern", tier: "mid",
+          plumbing: false, wall: false, lighting: false, millwork: false, homeVal: 550000
+        },
+        "whole-home": {
+          scope: "whole", sqft: 2000, area: "central", age: "historic", tier: "mid",
+          plumbing: true, wall: true, lighting: true, millwork: true, homeVal: 850000
+        }
+      };
+
+      const state = {
+        preset: "westlake-kitchen",
+        scope: "kitchen",
+        sqft: 320,
+        area: "westlake",
+        age: "modern",
+        tier: "luxury",
+        plumbing: false,
+        wall: false,
+        lighting: true,
+        millwork: true,
+        finance: "heloc",
+        homeVal: 1350000
+      };
+
+      const el = (id) => document.getElementById(id);
+      const fmtMoney = (n) => {
+        const rounded = Math.round(n / 100) * 100;
+        return "$" + rounded.toLocaleString("en-US");
+      };
+      const fmtExact = (n) => "$" + Math.round(n).toLocaleString("en-US");
+      const fmtShortM = (n) => n >= 1000000
+        ? "$" + (n / 1000000).toFixed(2) + "M"
+        : "$" + Math.round(n / 1000).toLocaleString("en-US") + "k";
+
+      function syncSliderBounds() {
+        const sc = SCOPES[state.scope];
+        const slider = el("sqftSlider");
+        slider.min = sc.minSqft;
+        slider.max = sc.maxSqft;
+        slider.step = sc.step;
+        if (state.sqft < sc.minSqft || state.sqft > sc.maxSqft) {
+          state.sqft = sc.defaultSqft;
+        }
+        slider.value = state.sqft;
+        el("sqftMin").textContent = sc.minSqft.toLocaleString("en-US") + " sq ft";
+        el("sqftMid").textContent = Math.round((sc.minSqft + sc.maxSqft) / 2).toLocaleString("en-US") + " sq ft";
+        el("sqftMax").textContent = sc.maxSqft.toLocaleString("en-US") + " sq ft";
+      }
+
+      function compute() {
+        const sc = SCOPES[state.scope];
+        const ar = AREAS[state.area];
+        const tr = TIERS[state.tier];
+
+        const effLowRate = sc.lowRate * tr.mult * ar.mult;
+        const effHighRate = sc.highRate * tr.mult * ar.mult;
+
+        let low = sc.baseLow * ar.mult + state.sqft * effLowRate;
+        let high = sc.baseHigh * ar.mult + state.sqft * effHighRate;
+
+        if (state.age === "historic") {
+          low += 4500;
+          high += 10000;
+        }
+
+        let modCount = 0;
+        if (state.plumbing) { low += 5000; high += 9500; modCount++; }
+        if (state.wall)     { low += 8500; high += 18000; modCount++; }
+        if (state.lighting) { low += 3800; high += 7200; modCount++; }
+        if (state.millwork) { low += 6000; high += 13000; modCount++; }
+
+        const permitRequired = sc.needsPermitBase || state.plumbing || state.wall || state.lighting;
+        if (permitRequired) {
+          low += (state.wall || state.scope === "addition") ? 3200 : 1600;
+          high += (state.wall || state.scope === "addition") ? 6000 : 3200;
+        }
+
+        const midTotal = (low + high) / 2;
+        const matLow = low * sc.matShare, matHigh = high * sc.matShare;
+        const labLow = low * sc.labShare, labHigh = high * sc.labShare;
+        const preLow = low - matLow - labLow, preHigh = high - matHigh - labHigh;
+
+        const roiPct = sc.roiByTier[state.tier];
+        const liftLow = low * roiPct;
+        const liftHigh = high * roiPct;
+        const liftMid = midTotal * roiPct;
+        const estArv = state.homeVal + liftMid;
+        const arvCap = estArv * 0.90;
+
+        const designWks = state.scope === "whole" || state.scope === "addition" ? [3, 5] : [2, 3];
+        let preconWks = permitRequired ? ((state.wall || state.scope === "addition") ? [5, 8] : [4, 6]) : [1, 2];
+        if (state.age === "historic" && permitRequired) {
+          preconWks = [preconWks[0] + 1, preconWks[1] + 2];
+        }
+        const buildWks = sc.buildWeeks;
+        const totalLowWks = designWks[0] + preconWks[0] + buildWks[0] + 1;
+        const totalHighWks = designWks[1] + preconWks[1] + buildWks[1] + 1;
+
+        let payLabel = "Cash Outlay";
+        let payVal = fmtMoney(midTotal);
+        let financeNote = "Paying cash avoids interest charges and aligns cleanly with ATX Renovations milestone draws (Discovery, Pre-Construction, Build, Reveal).";
+
+        if (state.finance === "heloc") {
+          const mo = (midTotal * 0.08) / 12;
+          payLabel = "HELOC (8% IO)";
+          payVal = fmtExact(mo) + "/mo";
+          financeNote = "Second-lien HELOC or ARV-backed draw preserves your low first-mortgage rate while pulling funds only as construction milestones complete.";
+        } else if (state.finance === "loan") {
+          const r = 0.075 / 12;
+          const n = 180;
+          const mo = midTotal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+          payLabel = "15-Yr (7.5%)";
+          payVal = fmtExact(mo) + "/mo";
+          financeNote = "Fixed 15-year home improvement / ARV renovation loan offers predictable monthly payments backed by post-remodel value (" + fmtShortM(estArv) + ").";
+        }
+
+        const ratioPct = (midTotal / state.homeVal) * 100;
+        let guardClass = "healthy";
+        let guardHtml = "<strong>Healthy Comp Ratio (" + ratioPct.toFixed(1) + "% of home value):</strong> Well aligned with neighborhood resale ceilings in " + ar.name + ".";
+        if (ratioPct > sc.maxHealthyRatio + 8) {
+          guardClass = "watch";
+          guardHtml = "<strong>Over-Improvement Watch (" + ratioPct.toFixed(1) + "% of home value):</strong> Above typical resale ratio for " + ar.name + ". Consider Designer Mid-Range or Cabinet Refacing if selling soon.";
+        } else if (ratioPct > sc.maxHealthyRatio) {
+          guardClass = "stretch";
+          guardHtml = "<strong>Upper Comp Tier (" + ratioPct.toFixed(1) + "% of home value):</strong> Strong for long-term enjoyment; confirm top-tier finishes against local comps during Discovery.";
+        }
+
+        return {
+          sc, ar, tr, effLowRate, effHighRate, low, high, midTotal,
+          matLow, matHigh, labLow, labHigh, preLow, preHigh,
+          roiPct, liftLow, liftHigh, estArv, arvCap, permitRequired, modCount,
+          designWks, preconWks, buildWks, totalLowWks, totalHighWks,
+          payLabel, payVal, financeNote, ratioPct, guardClass, guardHtml
+        };
+      }
+
+      function render() {
+        syncSliderBounds();
+        const d = compute();
+
+        el("rateLabel").textContent = "$" + Math.round(d.effLowRate) + "-$" + Math.round(d.effHighRate) + " / sq ft";
+        el("sqftLabel").textContent = state.sqft.toLocaleString("en-US") + " sq ft";
+        el("tierLabel").textContent = d.tr.name + " (" + d.tr.mult.toFixed(2) + "x)";
+        el("modCountLabel").textContent = d.modCount + " selected";
+
+        const banner = el("permitBanner");
+        if (d.permitRequired) {
+          banner.className = "permit-banner required";
+          const histExtra = state.age === "historic" ? " Historic/pre-1985 Austin homes can add 1-2 weeks for code/review checks." : "";
+          banner.innerHTML = "<strong>City of Austin DSD Permit Expected:</strong> Plumbing, electrical, structural, or wet-area work triggers licensed TX trade permits and ~4-8 weeks of DSD review." + histExtra;
+        } else {
+          banner.className = "permit-banner exempt";
+          banner.innerHTML = "<strong>Cosmetic Scope (Likely DSD Exempt):</strong> Surface-level cabinet refacing, countertops, and finish upgrades typically skip City of Austin plan review for faster 1-2 week pre-construction.";
+        }
+
+        el("totalRange").textContent = fmtMoney(d.low) + " - " + fmtMoney(d.high);
+        el("timelineLine").textContent = "Est. end-to-end (Discovery to Reveal): " + d.totalLowWks + "-" + d.totalHighWks + " weeks" + (d.permitRequired ? " (incl. DSD permit)" : " (cosmetic fast-track)");
+
+        el("segMat").style.width = Math.round(d.sc.matShare * 100) + "%";
+        el("segLab").style.width = Math.round(d.sc.labShare * 100) + "%";
+        el("segPre").style.width = Math.round(d.sc.preShare * 100) + "%";
+
+        el("matRowVal").textContent = fmtMoney(d.matLow) + " - " + fmtMoney(d.matHigh);
+        el("labRowVal").textContent = fmtMoney(d.labLow) + " - " + fmtMoney(d.labHigh);
+        el("preRowVal").textContent = fmtMoney(d.preLow) + " - " + fmtMoney(d.preHigh);
+        el("roiRowLabel").textContent = "Est. Austin resale value lift (" + Math.round(d.roiPct * 100) + "%)";
+        el("roiRowVal").textContent = "+" + fmtMoney(d.liftLow) + " - " + fmtMoney(d.liftHigh);
+
+        el("phDesign").textContent = d.designWks[0] + "-" + d.designWks[1] + " wks";
+        el("phPrecon").textContent = d.preconWks[0] + "-" + d.preconWks[1] + " wks";
+        el("phBuild").textContent = d.buildWks[0] + "-" + d.buildWks[1] + " wks";
+
+        el("homeValLabel").textContent = fmtExact(state.homeVal);
+        el("homeValSlider").value = state.homeVal;
+        el("arvLabel").textContent = "Est. ARV: " + fmtShortM(d.estArv);
+
+        const gp = el("guardrailPill");
+        gp.className = "guardrail-pill " + d.guardClass;
+        gp.innerHTML = d.guardHtml;
+
+        el("payLabel").textContent = d.payLabel;
+        el("payVal").textContent = d.payVal;
+        el("recoupVal").textContent = Math.round(d.roiPct * 100) + "%";
+        el("arvCapVal").textContent = fmtShortM(d.arvCap);
+        el("financeNote").textContent = d.financeNote;
+
+        document.querySelectorAll("#partnersList .partner-chip").forEach((chip) => {
+          chip.classList.toggle("featured", d.sc.partners.includes(chip.dataset.partner));
+        });
+
+        const mods = [];
+        if (state.plumbing) mods.push("Plumbing/wet-wall relocation");
+        if (state.wall) mods.push("Load-bearing wall removal");
+        if (state.lighting) mods.push("Architectural lighting/electrical");
+        if (state.millwork) mods.push("Custom built-ins & millwork");
+
+        const brief = [
+          "ATX Renovations Project Estimate Brief",
+          "Scope: " + d.sc.name + " (" + state.sqft.toLocaleString("en-US") + " sq ft)",
+          "Area & Era: " + d.ar.name + " | " + (state.age === "historic" ? "Pre-1985 / Historic Austin Home" : "Post-1990 Standard Home"),
+          "Material Tier: " + d.tr.name,
+          "Modifiers: " + (mods.length ? mods.join(", ") : "Standard cosmetic scope"),
+          "Est. Investment Range: " + fmtMoney(d.low) + " - " + fmtMoney(d.high),
+          "5-Step Schedule: Design " + d.designWks.join("-") + "w | Pre-Con/DSD " + d.preconWks.join("-") + "w | Build " + d.buildWks.join("-") + "w | Reveal 1w (Total " + d.totalLowWks + "-" + d.totalHighWks + " wks)",
+          "Est. Austin Resale Lift: +" + fmtMoney(d.liftLow) + " - " + fmtMoney(d.liftHigh) + " (" + Math.round(d.roiPct * 100) + "% recoup, " + d.ratioPct.toFixed(1) + "% of home value)",
+          "Financing Preview: " + d.payLabel + " " + d.payVal + " | Est. ARV " + fmtShortM(d.estArv)
+        ].join("\n");
+
+        state.lastBrief = brief;
+        const subject = encodeURIComponent("Remodel Estimate Request: " + d.sc.name + " (" + d.ar.name + ")");
+        const body = encodeURIComponent("Hi Gazi and ATX Renovations team,\n\nI used your Austin remodel estimator and would like to book a walkthrough:\n\n" + brief + "\n\nPreferred walkthrough timing:\n");
+        el("emailCta").href = "mailto:info@atxrenovations.com?subject=" + subject + "&body=" + body;
+
+        document.querySelectorAll("#presetButtons .preset-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.preset === state.preset);
+        });
+        document.querySelectorAll("#scopeGrid .opt-card").forEach((b) => {
+          b.classList.toggle("active", b.dataset.scope === state.scope);
+        });
+        document.querySelectorAll("#areaGrid .opt-card").forEach((b) => {
+          b.classList.toggle("active", b.dataset.area === state.area);
+        });
+        document.querySelectorAll("#ageGrid .opt-card").forEach((b) => {
+          b.classList.toggle("active", b.dataset.age === state.age);
+        });
+        document.querySelectorAll("#tierGrid .opt-card").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tier === state.tier);
+        });
+        document.querySelectorAll("#financeTabs .tab-btn").forEach((b) => {
+          const act = b.dataset.fin === state.finance;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-selected", act ? "true" : "false");
+        });
+
+        el("modPlumbing").checked = state.plumbing;
+        el("modWall").checked = state.wall;
+        el("modLighting").checked = state.lighting;
+        el("modMillwork").checked = state.millwork;
+      }
+
+      el("presetButtons").addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.assign(state, p, { preset: btn.dataset.preset });
+        render();
+      });
+
+      el("scopeGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-card");
+        if (!btn) return;
+        state.scope = btn.dataset.scope;
+        state.sqft = SCOPES[state.scope].defaultSqft;
+        state.preset = "";
+        render();
+      });
+
+      el("areaGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-card");
+        if (!btn) return;
+        state.area = btn.dataset.area;
+        state.homeVal = AREAS[state.area].defaultHome;
+        state.preset = "";
+        render();
+      });
+
+      el("ageGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-card");
+        if (!btn) return;
+        state.age = btn.dataset.age;
+        state.preset = "";
+        render();
+      });
+
+      el("tierGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".opt-card");
+        if (!btn) return;
+        state.tier = btn.dataset.tier;
+        state.preset = "";
+        render();
+      });
+
+      el("sqftSlider").addEventListener("input", (e) => {
+        state.sqft = Number(e.target.value);
+        state.preset = "";
+        render();
+      });
+
+      el("homeValSlider").addEventListener("input", (e) => {
+        state.homeVal = Number(e.target.value);
+        render();
+      });
+
+      ["modPlumbing", "modWall", "modLighting", "modMillwork"].forEach((id) => {
+        const keyMap = { modPlumbing: "plumbing", modWall: "wall", modLighting: "lighting", modMillwork: "millwork" };
+        el(id).addEventListener("change", (e) => {
+          state[keyMap[id]] = e.target.checked;
+          state.preset = "";
+          render();
+        });
+      });
+
+      el("financeTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        state.finance = btn.dataset.fin;
+        render();
+      });
+
+      el("copyBtn").addEventListener("click", () => {
+        const text = state.lastBrief || "";
+        const done = () => {
+          el("copyStatus").textContent = "Project brief copied to clipboard.";
+          setTimeout(() => { el("copyStatus").textContent = ""; }, 2600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      });
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      el("printBtn").addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>
